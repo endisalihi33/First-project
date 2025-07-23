@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Raylib Run",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}\\main.exe",
+      "cwd": "${workspaceFolder}",
+      "console": "externalTerminal"
+    }
+  ]
+}
