@@ -113,7 +113,7 @@ int main(void) {
 
         // Drawing
         BeginDrawing();
-        ClearBackground(RAYWHITE);
+        ClearBackground(SKYBLUE);
 
         BeginMode2D(camera);
         
@@ -139,7 +139,7 @@ int main(void) {
         if (goal.reached) { 
             DrawRectangle(0, 0, screenwidth, screenheight, Fade(BLACK, 0.7f));
             
-            const char* text = "YOU WIN NIGGERS!";
+            const char* text = "LEVEL COMPLETE!";
             int fontSize = 60;
             int textWidth = MeasureText(text, fontSize);
             DrawText(text, (screenwidth - textWidth)/2, screenheight/2-50, fontSize, YELLOW);
