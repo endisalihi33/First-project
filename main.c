@@ -12,6 +12,10 @@ int main(void) {
     const int screenheight = 1080;
     InitWindow(screenwidth, screenheight, "ALPHA Prototyping");
     SetTargetFPS(60);
+    // Background texture
+    Texture2D background = LoadTexture ("C:/Users/endis/Desktop/First project/Assets/2 Background/Background.png");
+    
+
 
     // Player setup - start on first platform
     Vector2 playerposition = {100, screenheight-100};  // Changed start position
@@ -113,7 +117,8 @@ int main(void) {
 
         // Drawing
         BeginDrawing();
-        ClearBackground(SKYBLUE);
+        ClearBackground(RAYWHITE);
+        DrawTexture(background, 0, 0, WHITE);
 
         BeginMode2D(camera);
         
@@ -159,7 +164,7 @@ int main(void) {
             playerposition = (Vector2){100, screenheight-100};
         }
     }
-
+    UnloadTexture(background);
     CloseWindow();
     return 0;
 }
