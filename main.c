@@ -1,19 +1,55 @@
 #include <stdio.h>
 #include <raylib.h>
 #define MAX_PLATFORMS 20  // Changed to uppercase convention
+#include <math.h>
 
 typedef struct {
     float x, y, width, height;
 } Platform;
+
+typedef struct 
+{
+    Texture2D texture;
+    float parallaxFactor;
+    float yOffset;
+}ParallaxLayer;
+
+void DrawParallaxLayer(ParallaxLayer layer, int screenwidth, int screenheight, Vector2 cameraTarget){
+    Texture2D tex = layer.texture;
+    float factor = layer.parallaxFactor;
+
+    float scale = (float)screenheight  / tex.height *1.5f;
+    float texWidth = tex.width * scale;
+    float texHeight = tex.height * scale;
+    float offsetY = (screenheight - texHeight) / 2.0f;
+
+    float parallaxX = cameraTarget.x * factor;
+
+    int tilesNedded = screenwidth / texWidth + 3;
+
+    for(int i = -1; i < tilesNedded; i++){
+        float drawX = i* texWidth - fmodf(parallaxX, texWidth);
+        DrawTextureEx(tex, (Vector2){drawX, offsetY}, 0.0f, scale, WHITE);
+    }
+}
 
 int main(void) {
     // Screen setup
     const int screenwidth = 1920;
     const int screenheight = 1080;
     InitWindow(screenwidth, screenheight, "ALPHA Prototyping");
+    // Parralax effect
+    #define NUM_LAYERS 5
+    ParallaxLayer layers[NUM_LAYERS]= {
+    {LoadTexture("C:/Users/endis/Desktop/First project/Assets/2 Background/1.png"), 0.1f,0},    
+    {LoadTexture("C:/Users/endis/Desktop/First project/Assets/2 Background/2.png"), 0.2f,0},    
+    {LoadTexture("C:/Users/endis/Desktop/First project/Assets/2 Background/3.png"), 0.4f,0},    
+    {LoadTexture("C:/Users/endis/Desktop/First project/Assets/2 Background/4.png"), 0.6f,0},    
+    {LoadTexture("C:/Users/endis/Desktop/First project/Assets/2 Background/5.png"), 0.8f,0}    
+    };
     SetTargetFPS(60);
     // Background texture
-    Texture2D background = LoadTexture ("C:/Users/endis/Desktop/First project/Assets/2 Background/Background.png");
+    //Texture2D background = LoadTexture ("C:/Users/endis/Desktop/First project/Assets/2 Background/Background.png");
     
 
 
@@ -118,10 +154,13 @@ int main(void) {
         // Drawing
         BeginDrawing();
         ClearBackground(RAYWHITE);
-        DrawTexture(background, 0, 0, WHITE);
+        
 
         BeginMode2D(camera);
-        
+        // Background
+       for (int i= 0; i < NUM_LAYERS; i++){
+        DrawParallaxLayer(layers[i], screenwidth, screenheight, camera.target);
+       }
         // Draw platforms
         for (int i = 0; i < platformCount; i++) {
             DrawRectangleRec(platforms[i], GREEN);
@@ -164,7 +203,9 @@ int main(void) {
             playerposition = (Vector2){100, screenheight-100};
         }
     }
-    UnloadTexture(background);
+    for(int i = 0; i < NUM_LAYERS; i++){
+        UnloadTexture(layers[i].texture);
+    }
     CloseWindow();
     return 0;
 }
