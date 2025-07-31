@@ -6,8 +6,14 @@
 #include "parallaxbg.h"
 
 Camera2D camera;
+static GameState currentGameState = GAMEPLAY;
 
-
+void RestartLevel()
+{
+    InitPlayer();
+    InitEnemy();
+    InitGoal();
+}
 void InitGame()
 {
     InitWindow(1920,1080,"ALPHA Prototyping");
@@ -23,11 +29,27 @@ void InitGame()
 
 void UpdateGame()
 {
-    UpdatePlayer();
-    UpdateEnemy();
-    UpdateGoal(GetPlayerPosition());
+    switch (currentGameState)
+    {
+        case GAMEPLAY:
+        UpdatePlayer();
+        UpdateEnemy();
+        UpdateGoal(GetPlayerPosition());
 
-    camera.target = GetPlayerPosition();
+        camera.target = GetPlayerPosition();
+
+        if(IsGoalReached())
+        {
+            currentGameState = LEVEL_COMPLETE;
+        } break;
+    
+        case LEVEL_COMPLETE:
+        if(IsKeyPressed(KEY_ENTER))
+        {
+            RestartLevel();
+            currentGameState = GAMEPLAY;
+        }break;
+    }
 }
 
 void DrawGame()
@@ -46,6 +68,12 @@ void DrawGame()
     EndMode2D();
 
     DrawText("Version 1.0 PLATFORMER", 10, 10, 20, DARKGRAY);
+    if (currentGameState == LEVEL_COMPLETE)
+    {
+        DrawRectangle(0,0,GetScreenWidth(),GetScreenHeight(),Fade(BLACK,0.5f));
+        DrawText("LEVEL COMPLETE!", GetScreenWidth()/2-200, GetScreenHeight()/2-40,40, GOLD);
+        DrawText("Press [ENTER] to restart...", GetScreenWidth() / 2-180,GetScreenHeight() / 2+10,20,WHITE);
+    }
     EndDrawing();
 }
 

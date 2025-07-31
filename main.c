@@ -3,7 +3,7 @@
 
 
 int main(void)
-{
+{  
     InitGame(); 
     SetTargetFPS(60);
 
